@@ -1,35 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <?php
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -55,6 +23,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $logout_time  = clean($_POST['logout_time'] ?? '');
     $feedback     = clean($_POST['feedback'] ?? '');
     $problem      = clean($_POST['problem'] ?? '');
+    $image = $_FILES['formFiledLg'] ?? null;
+
 
     if(
         empty($testing_id) ||
@@ -63,7 +33,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         empty($device_name) ||
         empty($login_time) ||
         empty($logout_time) ||
-        empty($problem)
+        empty($problem)||
+        empty($image)
     ){
         $response['status'] = "error";
         $response['msg'] = "All required fields are mandatory!";
@@ -83,11 +54,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <tr><td>Logout Time</td><td>$logout_time</td></tr>
         <tr><td>Feedback</td><td>$feedback</td></tr>
         <tr><td>Problem</td><td>$problem</td></tr>
+        <tr><td>Problem Image</td><td>".($image['name'] ?? 'None')."</td></tr>
     </table>
     ";
 
     // ========== PHPMailer ==========
     $mail = new PHPMailer(true);
+    
+    if(!empty($image['name'])){
+
+    $allowed = ['jpg','jpeg','png','webp'];
+
+    $ext = strtolower(pathinfo($image['name'], PATHINFO_EXTENSION));
+
+    if(in_array($ext, $allowed)){
+
+        $mail->addAttachment(
+            $image['tmp_name'],
+            $image['name']
+        );
+
+    }
+
+}
 
     try {
 
@@ -97,7 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         // 👉 Change with your Email
         // $mail->Username   = 'mantusingh5138@gmail.com';
-        $mail->Username   = ' info.mindmanthan@gmail.com';
+        $mail->Username   = 'info.mindmanthan@gmail.com';
         // $mail->Password   = 'omfo cbml couq iaew';
         $mail->Password   = 'xmaj oulp blpd xwmd';
 
@@ -105,6 +94,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $mail->Port       = 587;
 
         $mail->setFrom('info.mindmanthan@gmail.com', 'Testing Report');
+        // $mail->setFrom('mantusingh5138@gmail.com', 'Testing Report');
         // $mail->addAddress('amantusingh4429@gmail.com');
         $mail->addAddress('info.mindmanthan@gmail.com');
 
