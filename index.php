@@ -10,8 +10,8 @@ include_once("./header.php");
       <form class="row g-3" id="projectForm" action="send_mail.php" method="POST" onsubmit="return validateForm()"
         enctype="multipart/form-data">
         <div class="col-md-4">
-          <label for="testing_id" class="form-label">TESTING ID</label>
-          <input type="text" class="form-control" id="testing_id" name="testing_id" placeholder="Enter Testing ID"
+          <label for="testing_id" class="form-label">TESTING Email</label>
+          <input type="email" class="form-control" id="testing_id" name="testing_id" placeholder="Enter Testing Email"
             required>
         </div>
         <div class="col-md-4">
